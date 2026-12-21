@@ -1,5 +1,5 @@
 /** Where AISS Team runs. Its demo preview gives each visitor a private copy of made-up data. */
-export const TEAM = "https://studio.williamparsons.me";
+export const TEAM = "https://team.aiss.studio";
 export const SITE = "https://aiss-site.replit.app";
 export const teamDemo = (page: string) => `${TEAM}/demo?to=${encodeURIComponent(page)}`;
 
