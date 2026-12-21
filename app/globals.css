@@ -692,3 +692,472 @@ body {
     grid-column: 1 / -1;
   }
 }
+
+/* ── The hub ─────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.hub-wrap {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+.hub-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(19, 35, 58, 0.92);
+  backdrop-filter: saturate(1.3) blur(10px);
+  color: #fff;
+}
+.hub-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 64px;
+  transition: height 300ms cubic-bezier(0.6, 0, 0.3, 1);
+}
+.head-folded .hub-bar-row {
+  height: 54px;
+}
+.hub-bar-title {
+  font-weight: 600;
+  color: var(--steel);
+  padding-left: 1rem;
+  border-left: 1px solid #2c4363;
+}
+.hub-bar-cta {
+  margin-left: auto;
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+}
+.hub-bar-cta:hover {
+  border-color: var(--leaf);
+}
+
+.hub-hero {
+  background: var(--ink);
+  color: #fff;
+  padding: clamp(3.5rem, 8vw, 6rem) 0 clamp(3rem, 6vw, 4.5rem);
+  background-image: radial-gradient(ellipse at 85% 0%, rgba(95, 191, 149, 0.16), transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+}
+.hub-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  color: var(--steel);
+  font-size: 0.95rem;
+}
+.hub-kicker .dia,
+.hub-ai .dia,
+.hub-open .dia {
+  background: var(--leaf);
+}
+.hub-hero h1 {
+  margin: 1.25rem 0 0;
+  font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  text-shadow: var(--mark-dark);
+}
+.hub-hero h1 span {
+  color: var(--leaf);
+}
+.hub-lede {
+  max-width: 36rem;
+  margin: 1.5rem 0 0;
+  font-size: 1.2rem;
+  color: var(--steel);
+}
+.hub-go {
+  margin-top: 2rem;
+}
+
+.hub-sec {
+  padding-top: clamp(3.5rem, 7vw, 5.5rem);
+}
+.hub-sec-head h2 {
+  margin: 0;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+.hub-sec-head p {
+  margin: 0.5rem 0 0;
+  color: var(--slate);
+}
+.hub-grid {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 14px;
+}
+.hub-grid li {
+  animation: tile-in 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 45ms);
+}
+@keyframes tile-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.hub-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 250px;
+  padding: 1.3rem;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid var(--steel);
+  color: var(--ink);
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 220ms ease, border-color 220ms ease;
+}
+.hub-tile:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--steel);
+  border-color: var(--ink);
+}
+.hub-tile:hover .hub-open .dia {
+  transform: rotate(180deg);
+}
+.hub-name {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.hub-line {
+  margin-top: 0.4rem;
+  color: var(--slate);
+  font-size: 0.95rem;
+}
+.hub-open {
+  margin-top: auto;
+  padding-top: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  color: var(--moss);
+}
+.hub-open .dia {
+  background: var(--moss);
+  transition: transform 400ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.hub-grid li:first-child .hub-tile {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+.hub-grid li:first-child .hub-line {
+  color: var(--steel);
+}
+.hub-grid li:first-child .hub-open {
+  color: var(--leaf);
+}
+.hub-grid li:first-child .hub-open .dia {
+  background: var(--leaf);
+}
+
+/* Each tile's small drawing, in CSS: a glimpse of the page it opens */
+.hub-art {
+  display: block;
+  height: 76px;
+  margin-bottom: 1rem;
+  border-radius: 10px;
+  background-color: var(--mist);
+}
+.art-mail .hub-art {
+  background: repeating-linear-gradient(to bottom, #1b2f4a 0 12px, transparent 12px 19px) 0 6px / 100% 70px no-repeat,
+    linear-gradient(90deg, var(--leaf) 0 5px, transparent 5px) 0 6px / 100% 12px no-repeat;
+  background-color: transparent;
+  -webkit-mask: linear-gradient(90deg, #000 70%, transparent);
+  mask: linear-gradient(90deg, #000 70%, transparent);
+}
+.art-cal .hub-art {
+  background: linear-gradient(var(--moss), var(--moss)) 22% 18% / 18% 30% no-repeat,
+    linear-gradient(#b9d3c6, #b9d3c6) 52% 60% / 18% 28% no-repeat,
+    linear-gradient(var(--chore), var(--chore)) 82% 25% / 18% 45% no-repeat,
+    repeating-linear-gradient(90deg, var(--steel) 0 1px, transparent 1px 25%), var(--mist);
+}
+.art-crm .hub-art {
+  background: radial-gradient(circle at 18% 50%, var(--ink) 0 13px, transparent 14px),
+    linear-gradient(var(--steel), var(--steel)) 38% 38% / 45% 7px no-repeat,
+    linear-gradient(var(--chore), var(--chore)) 38% 62% / 30% 7px no-repeat, var(--mist);
+}
+.art-pipe .hub-art {
+  background: linear-gradient(var(--steel), var(--steel)) 8% 50% / 18% 60% no-repeat,
+    linear-gradient(var(--steel), var(--steel)) 31% 50% / 18% 48% no-repeat,
+    linear-gradient(#b9d3c6, #b9d3c6) 54% 50% / 18% 36% no-repeat,
+    linear-gradient(var(--moss), var(--moss)) 77% 50% / 18% 24% no-repeat, var(--mist);
+}
+.art-fin .hub-art,
+.art-budget .hub-art {
+  background: repeating-linear-gradient(to bottom, transparent 0 18px, var(--steel) 18px 19px),
+    linear-gradient(90deg, transparent 68%, var(--fern) 68%), var(--mist);
+}
+.art-budget .hub-art {
+  background: repeating-linear-gradient(90deg, transparent 0 24%, var(--steel) 24% calc(24% + 1px)),
+    repeating-linear-gradient(to bottom, transparent 0 18px, var(--steel) 18px 19px), var(--mist);
+}
+.art-doc .hub-art {
+  background: repeating-linear-gradient(to bottom, var(--steel) 0 5px, transparent 5px 13px) 22% 14px / 56% 52px no-repeat,
+    linear-gradient(#fff, #fff) 50% 6px / 64% 70px no-repeat, var(--mist);
+}
+.art-vault .hub-art {
+  background: radial-gradient(circle, var(--leaf) 2.5px, transparent 3px) 12px 11px / 12px 26px repeat-x,
+    repeating-linear-gradient(to bottom, #1b2f4a 0 20px, transparent 20px 26px);
+  background-color: transparent;
+}
+.art-stack .hub-art {
+  background: radial-gradient(circle at 12% 30%, var(--moss) 0 5px, transparent 6px),
+    radial-gradient(circle at 12% 70%, #e0a040 0 5px, transparent 6px),
+    linear-gradient(var(--steel), var(--steel)) 25% 30% / 50% 7px no-repeat,
+    linear-gradient(var(--steel), var(--steel)) 25% 70% / 40% 7px no-repeat, var(--mist);
+}
+.art-notes .hub-art {
+  background: linear-gradient(var(--ink), var(--ink)) 10% 25% / 30% 8px no-repeat,
+    repeating-linear-gradient(to bottom, var(--steel) 0 4px, transparent 4px 11px) 10% 48px / 80% 26px no-repeat, var(--mist);
+}
+.art-news .hub-art {
+  background: linear-gradient(var(--ink), var(--ink)) 8% 22% / 55% 10px no-repeat,
+    linear-gradient(var(--chore), var(--chore)) 8% 52% / 84% 6px no-repeat,
+    linear-gradient(var(--chore), var(--chore)) 8% 70% / 70% 6px no-repeat, var(--mist);
+}
+.hub-grid li:first-child .hub-art {
+  opacity: 0.9;
+  -webkit-mask: none;
+  mask: none;
+  background-color: #1b2f4a;
+}
+.hub-ai {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  margin: 1.5rem 0 0;
+  padding: 0.9rem 1.1rem;
+  border-radius: 12px;
+  background: var(--fern);
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.hub-quick {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 12px;
+}
+.hub-quick a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.1rem 1.2rem;
+  border-radius: 14px;
+  background: var(--mist);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background 200ms ease;
+}
+.hub-quick a:hover {
+  background: var(--fern);
+}
+.hub-quick .hub-name {
+  font-size: 1.1rem;
+}
+
+.hub-shop {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 12px;
+}
+.hub-shop li {
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1.2rem;
+  border-radius: 14px;
+  border: 1px dashed var(--steel);
+}
+.hub-shop .hub-name {
+  font-size: 1.1rem;
+}
+
+.hub-yours {
+  margin-top: clamp(4rem, 8vw, 6rem);
+  background: var(--ink);
+  color: #fff;
+  padding: clamp(3.5rem, 7vw, 5rem) 0;
+}
+.hub-yours h2 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-shadow: var(--mark-dark);
+}
+.hub-yours p {
+  max-width: 44rem;
+  margin: 1.25rem 0 1.75rem;
+  color: var(--steel);
+  font-size: 1.1rem;
+}
+.hub-foot {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 2rem;
+  padding-bottom: 2.5rem;
+  font-size: 0.85rem;
+  color: var(--slate);
+}
+.hub-foot a {
+  color: var(--slate);
+}
+
+/* The wordmark folds into its A as you read down, and types itself back out */
+.wm {
+  --h: 30px;
+  display: inline-block;
+  height: var(--h);
+  width: calc(var(--h) * 1.925);
+  overflow: hidden;
+  vertical-align: middle;
+  transition: width 360ms cubic-bezier(0.6, 0, 0.3, 1);
+}
+.wm svg {
+  display: block;
+  height: 100%;
+  width: calc(var(--h) * 1.925);
+  overflow: visible;
+}
+.wm.folded {
+  width: calc(var(--h) * 0.72);
+  transition-delay: 200ms;
+}
+.wm-l {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: opacity 180ms ease, transform 300ms cubic-bezier(0.2, 0.9, 0.2, 1.25);
+  transition-delay: calc(120ms + var(--n) * 90ms);
+}
+.wm.folded .wm-l {
+  opacity: 0;
+  transform: translateY(26%) scaleY(0.6);
+  transition-timing-function: ease, cubic-bezier(0.6, 0, 0.8, 0.4);
+  transition-delay: calc((2 - var(--n)) * 60ms);
+}
+.wm-d {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 700ms cubic-bezier(0.3, 1.5, 0.5, 1) 80ms;
+}
+.wm.folded .wm-d {
+  transform: rotate(180deg) scale(1.18);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub-grid li {
+    animation: none;
+  }
+}
+.hub-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 3rem;
+  align-items: center;
+}
+.hub-shot {
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 8px 8px 0 #2c4363, 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+  transform: perspective(1400px) rotateY(-7deg) rotateX(2deg);
+  transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: shot-in 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 200ms both;
+}
+.hub-shot:hover {
+  transform: perspective(1400px) rotateY(0) rotateX(0) translateY(-4px);
+}
+@keyframes shot-in {
+  from {
+    opacity: 0;
+    transform: perspective(1400px) rotateY(-18deg) translateX(40px);
+  }
+}
+.hub-shot-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  background: var(--mist);
+  border-bottom: 1px solid var(--chore);
+  font-size: 0.75rem;
+  color: var(--slate);
+}
+.hub-shot-bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--steel);
+}
+.hub-shot-bar span {
+  margin-left: 0.5rem;
+}
+.hub-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 900px) {
+  .hub-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .hub-shot {
+    transform: none;
+  }
+}
+.hub-hero h1,
+.hub-sec-head h2,
+.hub-yours h2,
+.hub-name {
+  font-weight: 700;
+}
+.hub-grid li:first-child .art-mail .hub-art,
+.hub-grid li:first-child .hub-art {
+  background: linear-gradient(90deg, var(--leaf) 0 5px, transparent 5px) 0 8px / 100% 12px no-repeat,
+    repeating-linear-gradient(to bottom, #2c4363 0 12px, transparent 12px 19px) 12px 8px / calc(100% - 24px) 64px no-repeat,
+    #1b2f4a;
+}
