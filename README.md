@@ -1,7 +1,7 @@
 # AISS Sandbox (sandbox.aiss.studio)
 
 Working demos of the tools AISS builds, with made-up data. The front page (`components/Hub.tsx`) has the live AISS Team,
-nine tiles into it, four quick demos, and the workshop.
+a tile for each part of it, four quick demos, and the workshop.
 
 1. **The workshop's progress** lives in `app/sandboxes.ts`. Each project has a `stage` from 1 to 5 (Idea, Drawn, Making,
    In use, Sandbox). Change it only when the work has really moved: the drawing and the tape measure both follow it.

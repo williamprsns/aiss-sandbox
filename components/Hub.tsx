@@ -36,10 +36,13 @@ export default function Hub() {
 
         <section className="sb-sec" aria-labelledby="team-title">
           <div className="sb-wrap">
-            <h2 id="team-title">One system, nine ways in</h2>
-            <p className="sb-lede">Every one of these opens the live demo at that page.</p>
+            <h2 id="team-title">This is the one we use</h2>
+            <p className="sb-lede">
+              We run AISS on it and try every new idea here first, so it never stops changing. Yours would start from
+              this, then become its own.
+            </p>
             <Tiles />
-            <p className="sb-small">The assistant in the demo answers from a script, so nothing you type goes to an AI model.</p>
+            <p className="sb-small">Each picture opens the live demo at that page. The assistant in there answers from a script, so nothing you type goes to an AI model.</p>
           </div>
         </section>
 
@@ -63,13 +66,13 @@ export default function Hub() {
 
         <section className="sb-sec sb-cream sb-yours">
           <div className="sb-wrap">
-            <h2>Want it for your team?</h2>
+            <h2>Want your own version?</h2>
             <p className="sb-lede">
-              Trying it is free. When you want it for real, we connect your accounts, bring your team on, and change
-              whatever doesn&rsquo;t fit.
+              Trying it is free. When you want it for real, we connect your accounts, keep what you need, and build what&rsquo;s
+              missing. No two end up the same.
             </p>
             <a href={letter()} className="button">
-              Tell us what you&rsquo;d change
+              Tell us what yours would do
             </a>
           </div>
         </section>
