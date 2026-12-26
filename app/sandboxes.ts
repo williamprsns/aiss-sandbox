@@ -35,9 +35,9 @@ export const WORKSHOP: Making[] = [
   {
     key: "ops",
     name: "Operations app",
-    line: "Jobs, crews, kit, and quotes in one app. The first is being built for an events company.",
-    stage: 3,
-    next: "Next, a tour with made-up crews and kit.",
+    line: "Jobs, crews, kit, and quotes in one app. An events company runs on the first one.",
+    stage: 4,
+    next: "Next, a demo with made-up crews and kit.",
     cta: "Be first to try it",
     ask: "show me the operations app as soon as there's a demo.",
   },
