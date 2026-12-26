@@ -1,39 +1,71 @@
-/** Where AISS Team runs. Its demo preview gives each visitor a private copy of made-up data. */
+/** Where AISS Team runs. Its demo gives each visitor a private copy of made-up data. */
 export const TEAM = "https://team.aiss.studio";
-export const SITE = "https://aiss-site.replit.app";
+export const SITE = "https://aiss-site.replit.app/";
 export const teamDemo = (page: string) => `${TEAM}/demo?to=${encodeURIComponent(page)}`;
 
-export type Tool = { slug: string; name: string; line: string; page: string; art: string };
+/** Opens the letter on the main site. Pass words to start it: it already reads "I'd like you to". */
+export const letter = (words?: string) => `${SITE}contact/${words ? `#ask=${encodeURIComponent(words)}` : ""}`;
 
-/** AISS Team, the operations platform we run on ourselves, opened on one section at a time. */
-export const TEAM_TOOLS: Tool[] = [
-  { slug: "emails", name: "Every inbox, one place", line: "Gmail and Outlook side by side, emails filed to the right client, to-dos and events suggested from them.", page: "/emails", art: "mail" },
-  { slug: "todos", name: "Calendar and to-dos", line: "Every calendar on one timeline, with the to-dos beside it and reminders by priority.", page: "/todos", art: "cal" },
-  { slug: "clients", name: "Clients and CRM", line: "Each client's projects, contacts, savings and costs on one page.", page: "/clients", art: "crm" },
-  { slug: "pipeline", name: "Sales pipeline", line: "Every deal from first call to retainer, with who brought it in.", page: "/pipeline", art: "pipe" },
-  { slug: "finances", name: "Finances", line: "Invoices, what's paid and what's owed, ready to sync with Xero.", page: "/finances", art: "fin" },
-  { slug: "budgets", name: "Budgets and forecasts", line: "A spreadsheet that knows your months, for planning how far the money goes.", page: "/budgets", art: "budget" },
-  { slug: "documents", name: "Documents", line: "Contracts and proposals edited together, signed, and exported as PDFs.", page: "/documents", art: "doc" },
-  { slug: "vault", name: "Logins vault", line: "Every password shared only with the people who need it. Others ask, you approve.", page: "/vault", art: "vault" },
-  { slug: "stack", name: "Stack and AI suggestions", line: "Every tool you pay for, checked for outages, with cheaper or better swaps suggested weekly.", page: "/stack", art: "stack" },
-  { slug: "meetings", name: "Meeting notes", line: "Calls written up with the small talk left out, and sent to everyone who was there.", page: "/meetings", art: "notes" },
-  { slug: "news", name: "AI news, filtered", line: "What changed in AI this week, and what it means for you.", page: "/news", art: "news" },
+/** The private preview is one page, so links between pages become #names there. */
+export const PREVIEW = process.env.NEXT_PUBLIC_PREVIEW === "1";
+export const here = (slug: string) => (PREVIEW ? `#${slug || "home"}` : slug ? `/${slug}/` : "/");
+export const pic = (name: string) => `${PREVIEW ? "" : "/"}${name}.webp`;
+
+/** Small, single-purpose demos that run right here. The counts come from each demo's own data. */
+export const QUICK = [
+  { slug: "inbox", name: "Inbox to actions", ask: "Sort my inbox. All of it.", done: "9 emails answered, filed, or turned into jobs" },
+  { slug: "invoices", name: "Invoice chaser", ask: "Chase everyone more than 30 days late. Politely, at first.", done: "5 reminders written and sent" },
+  { slug: "ops", name: "Ops desk", ask: "Show me the whole week without asking anyone.", done: "Orders, stock, and crews on one live board" },
+  { slug: "vault", name: "Password vault", ask: "Sam's leaving. Change every password he could see.", done: "4 passwords changed before his leaving cake" },
 ];
 
-export type Quick = { slug: string; name: string; line: string };
-
-/** Small, single-purpose demos that run right here. */
-export const QUICK: Quick[] = [
-  { slug: "inbox", name: "Inbox to actions", line: "A full inbox, replied to, filed and turned into tasks." },
-  { slug: "invoices", name: "Invoice chaser", line: "Overdue invoices chased politely, then firmly, by itself." },
-  { slug: "ops", name: "Ops desk", line: "Orders, stock and crews on one live board." },
-  { slug: "vault", name: "Vault, on its own", line: "The password manager, without the rest of AISS Team." },
-];
-
-/** Built or being built, and coming to the sandbox with made-up data. */
-export const WORKSHOP: { name: string; line: string }[] = [
-  { name: "MyDay", line: "The operations app we built for an events company: crews, kit, jobs and a 3D tent designer." },
-  { name: "SEO command centre", line: "Every client's rankings and clicks in one place, with what to fix first." },
-  { name: "Google Ads manager", line: "Several accounts' campaigns side by side, with spend and results." },
-  { name: "Practice board", line: "One dashboard for a whole industry, reskinned for yours." },
+/** How far along each thing in the workshop really is. Move `stage` when it moves, never before. */
+export const STAGES = ["Idea", "Drawn", "Making", "In use", "Sandbox"] as const;
+export type Making = { key: string; name: string; line: string; stage: 1 | 2 | 3 | 4 | 5; next: string; cta: string; ask: string };
+export const WORKSHOP: Making[] = [
+  {
+    key: "seo",
+    name: "Search checker",
+    line: "Reads every page of a website overnight and leaves a list of what to fix first.",
+    stage: 4,
+    next: "We use it ourselves. It needs made-up websites before you can.",
+    cta: "Be first to try it",
+    ask: "let me try the search checker as soon as it's ready.",
+  },
+  {
+    key: "ops",
+    name: "Operations app",
+    line: "Jobs, crews, kit, and quotes in one app. The first is being built for an events company.",
+    stage: 3,
+    next: "Next, a tour with made-up crews and kit.",
+    cta: "Be first to try it",
+    ask: "show me the operations app as soon as there's a demo.",
+  },
+  {
+    key: "portal",
+    name: "Client portal",
+    line: "One front door for your clients: their projects, files, and invoices, and nobody else's.",
+    stage: 3,
+    next: "The locks are fitted. The rooms come next.",
+    cta: "Be first to try it",
+    ask: "show me the client portal as soon as there's a demo.",
+  },
+  {
+    key: "ads",
+    name: "Google Ads manager",
+    line: "Every campaign side by side, with what it cost and who actually rang.",
+    stage: 2,
+    next: "Next, plugging in the first account.",
+    cta: "Lend us your headache",
+    ask: "tell me when the Google Ads manager is ready. What annoys me most about ads is ",
+  },
+  {
+    key: "practice",
+    name: "Practice board",
+    line: "One dashboard for a whole trade, then bent to fit yours.",
+    stage: 1,
+    next: "We're choosing which trade goes first.",
+    cta: "Vote for your trade",
+    ask: "build the practice board for my trade first. We are ",
+  },
 ];
