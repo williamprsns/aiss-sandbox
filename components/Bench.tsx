@@ -43,6 +43,26 @@ const ART: Record<string, { alt: string; art: ReactNode }> = {
       </>
     ),
   },
+  rank: {
+    alt: "A winners' podium with a letter on each step. First says pays early, second says thank you, third says ring them.",
+    art: (
+      <>
+        <path d="M104 92 H196 V200 H104Z" fill="url(#p-cream)" />
+        <path d="M20 128 H104 V200 H20Z" fill="url(#p-navy)" />
+        <path d="M196 148 H280 V200 H196Z" fill="url(#p-wood)" />
+        <text className="hand" x="150" y="132" textAnchor="middle">pays early</text>
+        <text className="hand" x="62" y="160" textAnchor="middle" style={{ fill: "#f4efe6" }}>says thanks</text>
+        <text className="hand" x="238" y="180" textAnchor="middle">ring them</text>
+        {[[122, 50], [34, 88], [210, 108]].map(([x, y], i) => (
+          <g key={x}>
+            <rect x={x} y={y} width="56" height="38" rx="3" fill="#fffaf0" />
+            <path d={`M${x + 2} ${y + 3} l26 19 l26 -19`} fill="none" stroke="#c9c0b0" strokeWidth="2" />
+            {i === 0 && <path d="M150 20 l9 11 -9 11 -9 -11z" fill="#5fbf95" />}
+          </g>
+        ))}
+      </>
+    ),
+  },
   portal: {
     alt: "A front door with a green diamond knocker. The doormat says: oh good, it's you.",
     art: (
@@ -158,12 +178,14 @@ function Yours() {
           <path d="M104 3 H112 q8 0 8 9 t-8 9 H104Z" fill="#e9b8a6" />
         </svg>
       </label>
+      <div className="sb-blank-words">
       <Tape stage={words ? 1 : 0} />
       <h3>Yours</h3>
       <p>This sheet is blank. Write what you wish existed and we&rsquo;ll tell you by morning whether we can build it.</p>
       <a href={letter(words ? `build this: ${words}` : undefined)} className="button">
         Put it on the bench
       </a>
+      </div>
     </li>
   );
 }
