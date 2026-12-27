@@ -1,6 +1,7 @@
 /** Where AISS Team runs. Its demo gives each visitor a private copy of made-up data. */
 export const TEAM = "https://team.aiss.studio";
-export const SITE = "https://aiss-site.replit.app/";
+export const SITE = "https://aiss.studio/";
+export const PRIVACY = "https://privacy.aiss.studio/";
 export const teamDemo = (page: string) => `${TEAM}/demo?to=${encodeURIComponent(page)}`;
 
 /** Opens the letter on the main site. Pass words to start it: it already reads "I'd like you to". */

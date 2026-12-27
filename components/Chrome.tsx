@@ -1,4 +1,4 @@
-import { SITE, letter } from "@/app/sandboxes";
+import { PRIVACY, SITE, letter } from "@/app/sandboxes";
 import { FooterMark, HeaderMark } from "@/components/Wordmark";
 
 /** The same bar on every page: the logo leads back to the sandbox's front page, "Main site" to AISS. */
@@ -29,6 +29,7 @@ export function Footer() {
           <a href={SITE}>Main site</a>
           <a href={`${SITE}work/`}>Work</a>
           <a href={letter()}>Contact</a>
+          <a href={PRIVACY}>Privacy</a>
         </nav>
       </div>
     </footer>
