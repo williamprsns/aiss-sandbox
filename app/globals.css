@@ -660,13 +660,13 @@ body {
 }
 .wm.folded {
   width: calc(var(--h) * 0.8);
-  transition-delay: 200ms;
+  transition-delay: 110ms;
 }
 .wm-l {
   transform-box: fill-box;
   transform-origin: 50% 100%;
   transition: opacity 180ms ease, transform 300ms cubic-bezier(0.2, 0.9, 0.2, 1.25);
-  transition-delay: calc(120ms + var(--n) * 90ms);
+  transition-delay: calc(40ms + var(--n) * 60ms);
 }
 .wm.folded .wm-l {
   opacity: 0;
@@ -690,8 +690,8 @@ body {
 .wm-foot { --h: 22px; }
 .wm-icon { opacity: 0; transition: opacity 160ms ease; }
 .wm-a { transition: opacity 160ms ease; }
-.wm.folded .wm-icon { opacity: 1; transition-delay: 220ms; }
-.wm.folded .wm-a, .wm.folded .wm-d { opacity: 0; transition-delay: 220ms; }
+.wm.folded .wm-icon { opacity: 1; transition-delay: 130ms; }
+.wm.folded .wm-a, .wm.folded .wm-d { opacity: 0; transition-delay: 130ms; }
 .wm-d { transition-property: transform, opacity; }
 
 /* The sandbox's own logo. The box is one long plank; its right-hand post slides in and the rest is clipped. */
@@ -699,7 +699,7 @@ body {
 .sandmark svg { display: block; height: 100%; width: calc(var(--h) * 1.7805); }
 .sandmark-slide { transition: transform var(--t); }
 .sandmark-word { font: 600 31px var(--mono); letter-spacing: 1px; fill: #fff3dc; transition: opacity 160ms ease 260ms; }
-.sandmark-l { transition: transform 420ms cubic-bezier(0.2, 0.9, 0.2, 1.2) calc(140ms + var(--n) * 90ms); }
+.sandmark-l { transition: transform 420ms cubic-bezier(0.2, 0.9, 0.2, 1.2) calc(50ms + var(--n) * 60ms); }
 .sandmark-d, .sandmark-spade { transform-box: fill-box; transform-origin: center; transition: transform 700ms cubic-bezier(0.3, 1.5, 0.5, 1); }
 .sandmark-spade { transform-origin: 50% 90%; transform: rotate(7deg); }
 .sandmark.folded { width: calc(var(--h) * 0.886); transition-delay: 120ms; }

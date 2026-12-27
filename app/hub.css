@@ -240,3 +240,27 @@ html:has(.sb-pop[open]) { overflow: hidden; }
   .sb-bar-page { display: none; }
   .sb-foot nav { margin-left: 0; }
 }
+
+/* Phones: less scrolling. Two parts to a row, slips beside the rocket, and the bench slides sideways. */
+@media (max-width: 620px) {
+  .sb-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .sb-tiles > li:first-child { grid-column: 1 / -1; }
+  .sb-tiles > li:not(:first-child) svg { padding: 1rem 0.6rem 0; }
+  .sb-tiles > li:not(:first-child) .sb-tile-words { padding: 0.75rem 0.85rem 0.9rem; }
+  .sb-tiles > li:not(:first-child) strong { font-size: 1rem; }
+  .sb-tiles > li:not(:first-child) .sb-tile-words > span { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+
+  .sb-launch { padding-bottom: 2.5rem; }
+  .sb-launch .sb-lede, .sb-launch .sb-slips, .sb-launch .sb-count { max-width: calc(100% - 5.4rem); }
+  .sb-pad { height: calc(100% - 5rem); bottom: 5rem; right: auto; left: calc(100% - 3.5rem); transform: translateX(-82.54%); }
+  .sb-launch .sb-slips { gap: 0.85rem; margin-top: 1.75rem; }
+  .sb-launch .sb-slips a { min-height: 0; padding: 0.95rem 1rem 0.9rem; }
+  .sb-launch .sb-slips li:nth-child(even) a { transform: rotate(0.9deg); }
+  .sb-launch .sb-slip-top, .sb-launch .sb-slip-done { display: none; }
+  .sb-launch .sb-slip-ask { margin: 0; min-height: 0; font-size: 0.95rem; }
+  .sb-launch .sb-slip-go { margin-top: 0.6rem; }
+
+  .sb-bench { display: flex; gap: 1.75rem; margin: 2rem calc(50% - 50vw) 0; padding: 0 1.5rem 1rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: 1.5rem; scrollbar-width: none; }
+  .sb-bench::-webkit-scrollbar { display: none; }
+  .sb-bench > li { flex: 0 0 min(78vw, 320px); scroll-snap-align: start; }
+}
