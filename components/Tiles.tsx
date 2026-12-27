@@ -1,5 +1,6 @@
 "use client";
 
+import Row from "@/components/Row";
 import { useRef, useState, useEffect, type ReactNode } from "react";
 import { teamDemo } from "@/app/sandboxes";
 import { useSeen } from "@/lib/useTween";
@@ -438,10 +439,10 @@ function TileCard({ t }: { t: Tile }) {
 
 export default function Tiles() {
   return (
-    <ul className="sb-tiles">
+    <Row className="sb-tiles" label="What's inside AISS Team">
       {TILES.map((t) => (
         <TileCard key={t.name} t={t} />
       ))}
-    </ul>
+    </Row>
   );
 }

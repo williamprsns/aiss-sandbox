@@ -1,5 +1,6 @@
 "use client";
 
+import Row from "@/components/Row";
 import { useState, type ReactNode } from "react";
 import { STAGES, WORKSHOP, letter, type Making } from "@/app/sandboxes";
 import { Dia } from "@/components/Tiles";
@@ -192,11 +193,11 @@ function Yours() {
 
 export default function Bench() {
   return (
-    <ul className="sb-bench">
+    <Row className="sb-bench" label="What's on the bench">
       {WORKSHOP.map((m) => (
         <Item key={m.key} m={m} />
       ))}
       <Yours />
-    </ul>
+    </Row>
   );
 }
