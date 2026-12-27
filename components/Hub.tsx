@@ -5,6 +5,9 @@ import Peek from "@/components/Peek";
 import Slips from "@/components/Slips";
 import Tiles, { Paint } from "@/components/Tiles";
 
+/** The preview is one page with its pictures beside it. */
+const photo = (name: string) => (process.env.NEXT_PUBLIC_PREVIEW ? `hero/${name}.webp` : `/hero/${name}.webp`);
+
 export default function Hub() {
   return (
     <div className="sb">
@@ -32,6 +35,7 @@ export default function Hub() {
             </div>
             <Peek />
           </div>
+          <img className="sb-spade" src={photo("spade")} alt="" />
         </section>
 
         <section className="sb-sec" aria-labelledby="team-title">

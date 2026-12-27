@@ -5,6 +5,7 @@ import { cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "nod
 const css = readdirSync("out/_next/static/css")
   .map((f) => readFileSync(`out/_next/static/css/${f}`, "utf8"))
   .join("\n")
+  .replace(/url\(\/hero\//g, "url(hero/")
   .replace(/url\(\/_next\/static\/media\/([^)]+)\)/g, (_, f) =>
     f.endsWith(".woff2") ? `url(data:font/woff2;base64,${readFileSync(`out/_next/static/media/${f}`).toString("base64")})` : "url(data:,)",
   );
@@ -17,6 +18,7 @@ const js = await build({
   define: { "process.env.NEXT_PUBLIC_PREVIEW": '"1"', "process.env.NODE_ENV": '"production"' },
 });
 mkdirSync("preview/dist", { recursive: true });
+cpSync("public/hero", "preview/dist/hero", { recursive: true });
 for (const f of readdirSync("public").filter((f) => /^team-.*\.webp$/.test(f))) cpSync(`public/${f}`, `preview/dist/${f}`);
 writeFileSync(
   "preview/dist/index.html",

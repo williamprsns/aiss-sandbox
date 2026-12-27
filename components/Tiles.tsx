@@ -343,9 +343,11 @@ const TILES: Tile[] = [
           <g key={t} transform={`translate(${38 + j * 99} 0)`}>
             {Array.from({ length: n }, (_, k) => (
               <g key={k} transform={`translate(${44 + (k % 2 ? 7 : -7) + (k > 5 ? 8 : 0)} ${159 - k * 15})`}>
+                <g className={k === 7 ? "biscuit" : undefined}>
                 <g className="a-post" style={at(120 + j * 90 + k * 70)}>
                   <ellipse cy="5" rx="24" ry="8" fill="#9c7736" />
                   <ellipse rx="24" ry="8" fill="#e6c06a" stroke="#c79a45" strokeWidth="1.5" />
+                </g>
                 </g>
               </g>
             ))}
@@ -401,22 +403,26 @@ const TILES: Tile[] = [
   },
 ];
 
+/** Each drawing plays once, as it's reached. After that only a few of them answer the pointer, and only if it stops. */
 function TileCard({ t }: { t: Tile }) {
   const [ref, seen] = useSeen<HTMLLIElement>(0.45);
-  const [run, setRun] = useState(0);
-  const last = useRef(0);
-  const play = () => {
-    if (Date.now() - last.current < 1800) return;
-    last.current = Date.now();
-    setRun((r) => r + 1);
+  const [poked, setPoked] = useState(false);
+  const wait = useRef(0);
+  const rest = () => {
+    window.clearTimeout(wait.current);
+    setPoked(false);
   };
-  useEffect(() => {
-    if (seen) play();
-  }, [seen]);
+  useEffect(() => () => window.clearTimeout(wait.current), []);
   return (
     <li ref={ref} className={`sb-${t.size}`}>
-      <a href={teamDemo(t.page)} onPointerEnter={(e) => e.pointerType === "mouse" && play()} onFocus={play}>
-        <svg key={run} className={run ? "go" : ""} viewBox={t.box} role="img" aria-label={t.alt}>
+      <a
+        href={teamDemo(t.page)}
+        onPointerEnter={(e) => {
+          if (e.pointerType === "mouse") wait.current = window.setTimeout(() => setPoked(true), 160);
+        }}
+        onPointerLeave={rest}
+      >
+        <svg className={`${seen ? "go" : ""}${poked ? " poke" : ""}`} viewBox={t.box} role="img" aria-label={t.alt}>
           {t.art}
         </svg>
         <span className="sb-tile-words">

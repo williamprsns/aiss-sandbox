@@ -1,24 +1,22 @@
 "use client";
 
-import { useState } from "react";
 import { QUICK, here } from "@/app/sandboxes";
 import Typed from "@/components/Typed";
 import { useSeen } from "@/lib/useTween";
 
 function Slip({ q, n }: { q: (typeof QUICK)[number]; n: number }) {
   const [ref, seen] = useSeen<HTMLLIElement>(0.5);
-  const [again, setAgain] = useState(0);
   return (
     <li ref={ref} className={seen ? "seen" : ""}>
-      <a href={here(q.slug)} onPointerEnter={(e) => e.pointerType === "mouse" && setAgain((a) => a + 1)}>
+      <a href={here(q.slug)}>
         <span className="sb-slip-top">
           <span>{q.name}</span>
           <span>No. 00{n}</span>
         </span>
         <span className="sb-slip-ask">
-          <Typed text={q.ask} run={(seen ? 1 : 0) + again} ms={18} />
+          <Typed text={q.ask} run={seen ? 1 : 0} ms={18} />
         </span>
-        <span className="sb-slip-done" key={again}>
+        <span className="sb-slip-done">
           <b>It&rsquo;s done</b>
           <span>{q.done}</span>
         </span>

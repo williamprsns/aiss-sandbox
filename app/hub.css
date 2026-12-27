@@ -27,10 +27,10 @@
 
 .sb { background: var(--night); color: var(--cream); overflow-x: clip; }
 .sb :focus-visible { outline-color: var(--leaf); }
-.sb .dia { background: var(--leaf); transition: transform 420ms var(--snap); }
-.sb a:hover .dia { transform: rotateY(180deg) scale(1.25); }
+/* Things move here only when the movement says something about the thing. Links change colour; they do not jump. */
+.sb .dia { background: var(--leaf); }
 .sb .button { background: var(--leaf); color: #08130e; box-shadow: 0 14px 30px -14px rgba(95, 191, 149, 0.55); }
-.sb .button:hover { background: #74d0a8; transform: translateY(-1px); }
+.sb .button:hover:not(:disabled) { background: #74d0a8; transform: none; }
 .sb h1, .sb h2, .sb h3 { font-weight: 500; letter-spacing: -0.03em; margin: 0; }
 .sb h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.08; }
 .sb-sec { padding: clamp(4rem, 8vw, 7rem) 0; }
@@ -40,7 +40,11 @@
 .sb-cream .sb-lede { color: #4d5666; }
 
 /* Opening */
-.sb-hero { padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(2rem, 4vw, 3rem); background: radial-gradient(48rem 30rem at 78% 40%, #1d3453, transparent 70%); }
+/* The photo is --p wide and stands on the bottom of the section; the spade's handle is cut out so it can stand in front of the demo. */
+.sb-hero { --p: max(1400px, 100vw); --x: calc(50vw - var(--p) * 0.5); position: relative; isolation: isolate; overflow: hidden; padding: clamp(2.5rem, 5vw, 4.5rem) 0 calc(var(--p) * 0.262); }
+.sb-hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("/hero/sand.webp") var(--x) calc(100% + var(--p) * 0.022) / var(--p) auto no-repeat; }
+.sb-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(11, 21, 36, 0.6), transparent 45%), linear-gradient(transparent calc(100% - 90px), var(--night)), linear-gradient(var(--night), rgba(11, 21, 36, 0.25) 45%, transparent 70%); }
+.sb-spade { position: absolute; z-index: 2; pointer-events: none; width: calc(var(--p) * 0.07092); left: calc(var(--x) + var(--p) * 0.85523); bottom: calc(var(--p) * (0.23988 - 0.022)); filter: drop-shadow(-10px 14px 12px rgba(0, 0, 0, 0.45)); }
 .sb-hero-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 3rem; align-items: center; }
 .sb-hero h1 { font-size: clamp(2.7rem, 5.2vw, 4.3rem); line-height: 0.98; letter-spacing: -0.045em; }
 .sb-hero h1 span { white-space: nowrap; }
@@ -53,7 +57,7 @@
 .sb-peek > a { display: block; position: relative; aspect-ratio: 1600 / 930; border-radius: 8px; overflow: hidden; background: #eef1f4; }
 .sb-peek img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transform: scale(1.015); transition: opacity 200ms ease, transform 420ms var(--snap); }
 .sb-peek img.on { opacity: 1; transform: none; }
-.sb-peek-go { position: absolute; right: 0.9rem; bottom: 0.9rem; background: var(--night); color: var(--cream); font-size: 0.9rem; font-weight: 500; padding: 0.55rem 0.95rem; border-radius: 9px; box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6); }
+.sb-peek-go { position: absolute; left: 0.9rem; bottom: 0.9rem; background: var(--night); color: var(--cream); font-size: 0.9rem; font-weight: 500; padding: 0.55rem 0.95rem; border-radius: 9px; box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6); }
 
 /* One system: each part drawn as the thing it replaces */
 .sb .hand { font: 600 17px/1 var(--hand); fill: #33342f; }
@@ -62,8 +66,8 @@
 .sb-tiles { list-style: none; margin: 2.75rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
 .sb-big { grid-column: span 2; grid-row: span 2; }
 .sb-wide { grid-column: span 2; }
-.sb-tiles a { display: flex; flex-direction: column; height: 100%; background: linear-gradient(170deg, #1a2e4a, var(--card) 60%); border-radius: 16px; color: inherit; text-decoration: none; overflow: hidden; transition: transform 320ms var(--snap), background 200ms ease, box-shadow 200ms ease; }
-.sb-tiles a:hover { transform: translateY(-5px); box-shadow: 0 30px 50px -26px rgba(0, 0, 0, 0.9); }
+.sb-tiles a { display: flex; flex-direction: column; height: 100%; background: linear-gradient(170deg, #1a2e4a, var(--card) 60%); border-radius: 16px; color: inherit; text-decoration: none; overflow: hidden; }
+.sb-tiles a:hover strong { color: #8fdcb8; }
 .sb-tiles svg { display: block; width: 100%; height: auto; flex: 1; padding: 1.4rem 1.1rem 0; overflow: visible; filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.3)); }
 .sb-tile-words { display: block; padding: 1.1rem 1.35rem 1.35rem; }
 .sb-tile-words strong { display: block; font-size: 1.15rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; }
@@ -101,11 +105,19 @@
 @keyframes out { from { transform: translateX(-120px); } }
 
 /* Quick demos: request slips */
+/* Three objects answer when the pointer stops on them: the dial clicks round, the tape turns, somebody takes a biscuit. */
+.poke .a-dial { transform-origin: 50% 50%; animation: poke-dial 1100ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+@keyframes poke-dial { 0% { transform: rotate(360deg); } 35%, 45% { transform: rotate(425deg); } 75%, 82% { transform: rotate(338deg); } 100% { transform: rotate(360deg); } }
+.poke g.a-spin { transform-origin: 50% 50%; animation: poke-tape 2600ms linear infinite; }
+@keyframes poke-tape { to { transform: rotate(-360deg); } }
+.biscuit { transition: transform 620ms cubic-bezier(0.5, 0, 0.3, 1), opacity 200ms ease 420ms; }
+.poke .biscuit { transform: translate(-26px, -74px) rotate(-22deg); opacity: 0; }
+
 .sb-slips { list-style: none; margin: 2.75rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-.sb-slips a { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 19rem; background: #fffdf8; color: var(--ink); text-decoration: none; padding: 1.25rem 1.25rem 1.1rem; border-radius: 6px; box-shadow: 0 1px 2px rgba(19, 35, 58, 0.12), 0 22px 34px -24px rgba(19, 35, 58, 0.55); transition: transform 320ms var(--snap), box-shadow 200ms ease; }
+.sb-slips a { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 19rem; background: #fffdf8; color: var(--ink); text-decoration: none; padding: 1.25rem 1.25rem 1.1rem; border-radius: 6px; box-shadow: 0 1px 2px rgba(19, 35, 58, 0.12), 0 22px 34px -24px rgba(19, 35, 58, 0.55);  }
 .sb-slips li:nth-child(odd) a { transform: rotate(-1.1deg); }
 .sb-slips li:nth-child(even) a { transform: rotate(0.9deg) translateY(8px); }
-.sb-slips li a:hover { transform: rotate(0) translateY(-6px); }
+.sb-slips a:hover .sb-slip-go { text-decoration: underline; text-underline-offset: 4px; }
 .sb-slip-top { display: flex; justify-content: space-between; gap: 0.5rem; font: 0.78rem var(--mono); color: #5b6675; }
 .sb-slip-top span { white-space: nowrap; }
 .sb-slip-ask { display: block; margin-top: 1rem; min-height: 6.2em; font: 500 1.02rem/1.5 var(--mono); letter-spacing: -0.02em; }
@@ -165,6 +177,8 @@
   .sb-blank:nth-child(3n + 1) .sb-plan { aspect-ratio: auto; height: 19rem; }
   .sb-blank:nth-child(3n + 1) textarea { font-size: 2.3rem; }
 }
+/* On a phone the photo slides left until the spade and the notice are in view. */
+@media (max-width: 760px) { .sb-hero { --p: 800px; --x: calc(100vw - 745px); padding-bottom: 235px; } .sb-spade { filter: none; } }
 @media (max-width: 1000px) {
   .sb-hero-grid { grid-template-columns: minmax(0, 1fr); }
   .sb-tiles, .sb-slips, .sb-bench { grid-template-columns: repeat(2, minmax(0, 1fr)); }
