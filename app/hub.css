@@ -145,7 +145,7 @@
 @keyframes lift { 0% { transform: none; } 6% { transform: translate(1px, 0); } 9% { transform: translate(-1px, 0); } 12% { transform: translate(1px, -0.2%); } 15% { transform: translate(-1px, -0.4%); } 100% { transform: translateY(-160%); } }
 .sb-count { margin: 1.75rem 0 0; font: 0.95rem var(--mono); color: var(--leaf); }
 @media (min-width: 1001px) { .sb-launch .sb-slips { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 42rem; } .sb-launch .sb-slips a { min-height: 16.5rem; } }
-@media (max-width: 1000px) { .sb-launch { padding-bottom: 26rem; } .sb-pad { height: 30rem; right: -4rem; } }
+@media (max-width: 1000px) { .sb-launch { padding-bottom: 30.5rem; } .sb-pad { height: 30rem; right: -1.25rem; } }
 
 /* Pop-ups: they grow out of the slip that was pressed */
 html:has(.sb-pop[open]) { overflow: hidden; }
@@ -171,7 +171,9 @@ html:has(.sb-pop[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .sb-pop[open], .sb-pad.lift .sb-rocket { animation: none; } .sb-pad.lift .sb-rocket { opacity: 0; } }
 
 /* The workshop: chalk plans, coloured in as far as they are built */
-.sb-shop { background: linear-gradient(rgba(143, 176, 214, 0.07) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, rgba(143, 176, 214, 0.07) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(var(--night), transparent 6rem), url("/hero/paper.webp") 50% 100% / cover #11284a; }
+.sb-shop { background: linear-gradient(var(--night) 1rem, transparent 9rem), linear-gradient(rgba(143, 176, 214, 0.07) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, rgba(143, 176, 214, 0.07) 1px, transparent 1px) 0 0 / 28px 28px, url("/hero/paper.webp") 50% 100% / cover #11284a; }
+/* On a phone the sheet is a long roll that repeats down the page at its true size. */
+@media (max-width: 1000px) { .sb-shop { background-size: auto, 28px 28px, 28px 28px, max(100%, 480px) auto; background-position: 0 0, 0 0, 0 0, 50% 0; background-image: linear-gradient(var(--night) 1rem, transparent 9rem), linear-gradient(rgba(143, 176, 214, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(143, 176, 214, 0.07) 1px, transparent 1px), url("/hero/paper-phone.webp"); background-repeat: no-repeat, repeat, repeat, repeat-y; } }
 .sb-shop .sb-lede, .sb-make p { color: #b9c7d9; }
 .sb-bench { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4rem 2.25rem; }
 .sb-make { display: flex; flex-direction: column; align-items: flex-start; }
@@ -219,7 +221,7 @@ html:has(.sb-pop[open]) { overflow: hidden; }
   .sb-blank:nth-child(3n + 1) textarea { font-size: 2.3rem; }
 }
 /* On a phone the photo slides left until the spade and the notice are in view. */
-@media (max-width: 760px) { .sb-hero { --p: 800px; --x: calc(100vw - 745px); padding-bottom: 235px; } .sb-spade { filter: none; } }
+@media (max-width: 760px) { .sb-hero { --p: clamp(640px, 205vw, 1000px); --x: calc(100vw - var(--p) * 0.931); padding-bottom: calc(var(--p) * 0.294); } .sb-spade { filter: none; } }
 @media (max-width: 1000px) {
   .sb-hero-grid { grid-template-columns: minmax(0, 1fr); }
   .sb-tiles, .sb-slips, .sb-bench { grid-template-columns: repeat(2, minmax(0, 1fr)); }

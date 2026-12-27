@@ -57,7 +57,7 @@ print("pencil box %", [round(100 * v, 3) for v in (L / W, TOP / H, (R - L) / W, 
 # Blueprint: fibres, two folds each way, a lamp from the top left, and where the cup from the main site stood.
 w, h = 1600, 1200
 noise = lambda r, s: np.asarray(Image.fromarray((rng.random((h, w)) * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(r))).astype(float) - 127
-paper = noise(0.7, 1) * 0.06 + noise(3, 1) * 0.35 + noise(28, 1) * 2.4
+paper = noise(0.7, 1) * 0.06 + noise(3, 1) * 0.35 + noise(28, 1) * 1.3
 yy, xx = np.mgrid[0:h, 0:w].astype(float)
 for at, axis in ((w / 3, xx), (2 * w / 3, xx), (h / 2, yy)):
     off = axis - at + 3 * np.sin((yy if axis is xx else xx) / 90) * 0.5
@@ -71,3 +71,25 @@ lamp = np.exp(-(((xx - w * 0.12) / (w * 0.75)) ** 2 + ((yy - h * 0.05) / (h * 0.
 base = np.array([17, 40, 74.0]) * (0.66 + 0.5 * lamp[..., None]) + np.array([10, 7, 0]) * lamp[..., None]
 sheet = base + paper[..., None] * np.array([0.9, 1.0, 1.1]) - ring[..., None] * np.array([2, 14, 30])
 Image.fromarray(np.clip(sheet, 0, 255).astype("uint8")).save(f"{out}/paper.webp", quality=70, method=6)
+
+# The same paper as a long roll for phones. Everything wraps, so it repeats down the page without a join.
+w, h = 1000, 2000
+
+
+def roll(r):
+    n = (rng.random((h, w)) * 255).astype("uint8")
+    pad = 4 * int(r + 1)
+    return np.asarray(Image.fromarray(np.pad(n, pad, mode="wrap")).filter(ImageFilter.GaussianBlur(r))).astype(float)[pad:-pad, pad:-pad] - 127
+
+
+paper = roll(0.7) * 0.06 + roll(3) * 0.35 + roll(28) * 0.9
+yy, xx = np.mgrid[0:h, 0:w].astype(float)
+wave = 1.5 * np.sin(2 * np.pi * (yy * 3 / h))
+for off in (xx - w / 2 + wave, yy - h * 0.25, yy - h * 0.75):
+    wear = 0.55 + 0.45 * np.clip(roll(9) / 6 + 0.6, 0, 1)
+    paper += 14 * np.exp(-(off / 1.4) ** 2) * wear - 9 * np.exp(-((off - 4) / 5) ** 2)
+rad = np.hypot(xx - w * 0.8, yy - h * 0.62) + roll(16) * 0.25
+ang = np.arctan2(yy - h * 0.62, xx - w * 0.8)
+ring = np.exp(-((rad - 105) / 4) ** 2) * (0.55 + 0.45 * np.sin(ang + 0.7)) + 0.35 * np.exp(-((rad - 100) / 9) ** 2)
+sheet = np.array([17, 40, 74.0]) * 0.92 + paper[..., None] * np.array([0.9, 1.0, 1.1]) - ring[..., None] * np.array([2, 14, 30])
+Image.fromarray(np.clip(sheet, 0, 255).astype("uint8")).save(f"{out}/paper-phone.webp", quality=66, method=6)

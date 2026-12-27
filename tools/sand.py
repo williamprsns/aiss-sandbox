@@ -24,8 +24,8 @@ def soft(mask, r):
 flat = Image.new("L", (2200, 420))
 face = ImageFont.truetype(font, 260)
 pen, at = ImageDraw.Draw(flat), 40
-for letter in "no cats please":  # a finger leaves more room between letters than a pen
-    pen.text((at, 40), letter, font=face, fill=255, stroke_width=2, stroke_fill=255)
+for letter in "no CATS please":  # a finger leaves more room between letters than a pen
+    pen.text((at, 40), letter, font=face, fill=255, stroke_width=4, stroke_fill=255)
     at += pen.textlength(letter, font=face) + 14
 flat = flat.crop(flat.getbbox())
 words = flat.resize((640, 124), Image.LANCZOS).rotate(1.5, expand=True, resample=Image.BICUBIC)
@@ -52,7 +52,7 @@ height = bank * 0.55 - press + grain * 0.02 * (press + bank)
 # The lamp is off to the right: slopes that face it catch the light.
 slope = -np.gradient(height, axis=1) * 6.5 - np.gradient(height, axis=0) * 2.2
 touched = np.clip(press * 1.2 + bank * 1.6, 0, 1)
-shade = 1 + slope * np.clip(touched * 3, 0, 1) - 0.5 * press + 0.07 * grain * touched
+shade = 1 + slope * np.clip(touched * 3, 0, 1) - 0.68 * press + 0.07 * grain * touched
 lit = img * np.clip(shade, 0.16, 2.3)[..., None]
 
 # Grade into the page's navy: cool the shadows, keep the lamplight, and lose the edges.
