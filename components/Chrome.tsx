@@ -1,15 +1,12 @@
-import { SITE, here, letter } from "@/app/sandboxes";
+import { SITE, letter } from "@/app/sandboxes";
 import { FooterMark, HeaderMark } from "@/components/Wordmark";
 
-/** The same bar on every page: the logo and "Main site" lead back to AISS, "Sandbox" leads back here. */
+/** The same bar on every page: the logo leads back to the sandbox's front page, "Main site" to AISS. */
 export function Header({ page }: { page?: string }) {
   return (
     <header className="sb-bar">
       <div className="sb-wrap sb-bar-row">
         <HeaderMark />
-        <a href={here("")} className="sb-bar-title" aria-current={page ? undefined : "page"}>
-          Sandbox
-        </a>
         {page && <span className="sb-bar-page">{page}</span>}
         <nav aria-label="Main">
           <a href={SITE}>

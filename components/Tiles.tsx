@@ -329,6 +329,76 @@ const TILES: Tile[] = [
       </>
     ),
   },
+  {
+    name: "Budgets",
+    line: "Say what you'll spend each month, change your mind, and watch the total keep up.",
+    page: "/budgets",
+    size: "wide",
+    box: "0 0 560 190",
+    alt: "Five jars of coins labelled wages, tax, ads, tools, and biscuits. The biscuits jar is over budget.",
+    art: (
+      <>
+        <rect x="24" y="170" width="512" height="12" rx="3" fill="url(#p-wood)" />
+        {([["wages", 5], ["tax", 4], ["ads", 2], ["tools", 3], ["biscuits", 8]] as const).map(([t, n], j) => (
+          <g key={t} transform={`translate(${38 + j * 99} 0)`}>
+            {Array.from({ length: n }, (_, k) => (
+              <g key={k} transform={`translate(${44 + (k % 2 ? 7 : -7) + (k > 5 ? 8 : 0)} ${159 - k * 15})`}>
+                <g className="a-post" style={at(120 + j * 90 + k * 70)}>
+                  <ellipse cy="5" rx="24" ry="8" fill="#9c7736" />
+                  <ellipse rx="24" ry="8" fill="#e6c06a" stroke="#c79a45" strokeWidth="1.5" />
+                </g>
+              </g>
+            ))}
+            <path d="M12 56 q-8 6 -8 18 v84 q0 12 12 12 h56 q12 0 12 -12 V74 q0 -12 -8 -18Z" fill="#cfe3f2" fillOpacity=".13" stroke="#a9b4c2" strokeWidth="2.5" />
+            <path d="M14 80v66" stroke="#fff" strokeOpacity=".35" strokeWidth="4" strokeLinecap="round" />
+            <g transform="rotate(-2 44 126)">
+              <rect x="9" y="113" width="70" height="25" rx="2" fill="#fffaf0" />
+              <text className="hand" x="44" y="131" textAnchor="middle">{t}</text>
+            </g>
+          </g>
+        ))}
+      </>
+    ),
+  },
+  {
+    name: "Meeting notes",
+    line: "It listens to the call, then writes down who promised what.",
+    page: "/meetings",
+    size: "wide",
+    box: "0 0 560 190",
+    alt: "A cassette labelled Monday call beside a page of notes. The last note reads: fewer meetings.",
+    art: (
+      <>
+        <ellipse cx="280" cy="182" rx="230" ry="7" fill="#050b14" opacity=".45" />
+        <g transform="rotate(-4 150 100)">
+          <rect x="36" y="32" width="226" height="142" rx="10" fill="url(#p-navy)" />
+          <rect x="52" y="46" width="194" height="92" rx="5" fill="#fffaf0" />
+          <rect x="52" y="82" width="194" height="12" fill="#5fbf95" />
+          <text className="hand" x="149" y="72" textAnchor="middle">Monday call, again</text>
+          <rect x="84" y="88" width="130" height="38" rx="19" fill="#14243b" />
+          {[106, 192].map((x) => (
+            <g key={x} className="a-spin">
+              <circle cx={x} cy="107" r="14" fill="#f4efe6" />
+              {[0, 60, 120].map((a) => <path key={a} d="M0 -13V13" transform={`translate(${x} 107) rotate(${a})`} stroke="#14243b" strokeWidth="3" />)}
+              <circle cx={x} cy="107" r="6" fill="#14243b" />
+            </g>
+          ))}
+          <path d="M82 174 l10 -24 h114 l10 24Z" fill="#101d31" />
+          {[106, 192].map((x) => <circle key={x} cx={x} cy="163" r="4" fill="#3b587d" />)}
+        </g>
+        <g transform="rotate(3 410 96)">
+          <rect x="302" y="14" width="206" height="164" rx="3" fill="#fffaf0" />
+          {["pilot: yes, one depot", "Dan rings Rachel", "Priya sends the plan", "fewer meetings"].map((t, i) => (
+            <g key={t} className="a-flip" style={at(300 + i * 260)}>
+              <Dia x={322} y={41 + i * 36} s={0.7} />
+              <text className="hand" x="338" y={47 + i * 36}>{t}</text>
+            </g>
+          ))}
+          <path d="M336 160 q46 -5 98 0" fill="none" stroke="#a43d2f" strokeWidth="2.5" pathLength={1} className="a-draw" style={at(1500)} />
+        </g>
+      </>
+    ),
+  },
 ];
 
 function TileCard({ t }: { t: Tile }) {

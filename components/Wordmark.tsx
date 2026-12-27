@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { WM } from "@/lib/wordmark";
-import { SITE } from "@/app/sandboxes";
+import { here } from "@/app/sandboxes";
 
 type Tone = "light" | "dark";
 
@@ -55,8 +55,55 @@ export function Wordmark({ folded, tone, className }: { folded: boolean; tone: T
 }
 
 /**
- * The header's mark. Folds to the A as you read down the page, and unfolds the moment you
- * scroll back up, reach the top, or point at it.
+ * The sandbox's own logo: AISS standing in a real sandbox, spade included. Folded, the box closes up
+ * around the A; unfolding, the spade is pushed along and the I and the two Ss come up out of the sand.
+ */
+export function SandboxMark({ folded }: { folded: boolean }) {
+  const clip = `${useId()}s`;
+  const letters: [keyof typeof WM, number][] = [["I", 0], ["S1", 1], ["S2", 2]];
+  return (
+    <span className={`sbx${folded ? " folded" : ""}`}>
+      <svg viewBox="-22 -14 292 164" aria-hidden="true">
+        <rect x="-16" y="74" width="280" height="40" fill="#6f4f2e" className="sbx-back" />
+        <path d={WM.A} fill="#2C4363" transform="translate(1.6 1.6)" />
+        <path d={WM.A} fill="#fff" />
+        <path d={WM.diamond} fill="#5FBF95" className="sbx-d" />
+        <clipPath id={clip}>
+          <rect x="60" y="-14" width="210" height="126" />
+        </clipPath>
+        <g clipPath={`url(#${clip})`}>
+        {letters.map(([k, n]) => (
+          <g key={k} className="sbx-l" style={{ ["--n" as string]: n }}>
+            <path d={WM[k]} fill="#2C4363" transform="translate(1.6 1.6)" />
+            <path d={WM[k]} fill="#fff" />
+          </g>
+        ))}
+        </g>
+        <g className="sbx-slide">
+          <g className="sbx-spade">
+            <path d="M237 2h16a5 5 0 0 1 5 5v3a13 13 0 0 1-26 0V7a5 5 0 0 1 5-5Zm1.5 6.5a6.5 6.5 0 0 0 13 0Z" fill="#5FBF95" fillRule="evenodd" />
+            <rect x="241.5" y="20" width="7" height="50" fill="#5FBF95" />
+            <path d="M230 66h30v26q0 14-15 22-15-8-15-22Z" fill="#3f9c76" />
+          </g>
+        </g>
+        <path d="M-16 96q14-10 31-5t30 1 34-3 33 5 35-6 32 5 34-4 30 4 21-3v32H-16Z" fill="#e6c48a" />
+        <path d="M2 100h3m20 3h3m24-5h3m30 6h3m26-6h3m30 5h3m29-5h3m24 6h3m23-6h3" stroke="#b98f52" strokeWidth="3.5" />
+        <rect x="-16" y="107" width="280" height="38" fill="#a8763f" />
+        <path d="M-16 109.5h280" stroke="#c99659" strokeWidth="5" />
+        <text x="112" y="137.5" textAnchor="middle" className="sbx-word">sandbox</text>
+        <rect x="-22" y="101" width="13" height="49" rx="2" fill="#7d5429" />
+        <g className="sbx-slide">
+          <rect x="257" y="101" width="13" height="49" rx="2" fill="#7d5429" />
+        </g>
+      </svg>
+      <span className="sr-only">AISS Sandbox</span>
+    </span>
+  );
+}
+
+/**
+ * The header's mark, which leads back to the sandbox's front page. Folds as you read down, and
+ * unfolds the moment you scroll back up, reach the top, or point at it.
  */
 export function HeaderMark() {
   const [folded, setFolded] = useState(false);
@@ -92,15 +139,15 @@ export function HeaderMark() {
 
   return (
     <a
-      href={SITE}
-      aria-label="AISS main site"
+      href={here("")}
+      aria-label="AISS Sandbox home"
       className="brand"
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       onFocus={() => setHover(true)}
       onBlur={() => setHover(false)}
     >
-      <Wordmark folded={folded && !hover} tone="light" />
+      <SandboxMark folded={folded && !hover} />
     </a>
   );
 }

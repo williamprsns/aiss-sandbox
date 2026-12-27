@@ -659,7 +659,7 @@ body {
   overflow: visible;
 }
 .wm.folded {
-  width: calc(var(--h) * 0.72);
+  width: calc(var(--h) * 0.8);
   transition-delay: 200ms;
 }
 .wm-l {
@@ -693,3 +693,19 @@ body {
 .wm.folded .wm-icon { opacity: 1; transition-delay: 220ms; }
 .wm.folded .wm-a, .wm.folded .wm-d { opacity: 0; transition-delay: 220ms; }
 .wm-d { transition-property: transform, opacity; }
+
+/* The sandbox's own logo. The box is one long plank; its right-hand post slides in and the rest is clipped. */
+.sbx { --h: 50px; --t: 380ms cubic-bezier(0.6, 0, 0.3, 1); display: block; height: var(--h); width: calc(var(--h) * 1.7805); overflow: hidden; transition: width var(--t); }
+.sbx svg { display: block; height: 100%; width: calc(var(--h) * 1.7805); }
+.sbx-slide { transition: transform var(--t); }
+.sbx-word { font: 600 31px var(--mono); letter-spacing: 1px; fill: #fff3dc; transition: opacity 160ms ease 260ms; }
+.sbx-l { transition: transform 420ms cubic-bezier(0.2, 0.9, 0.2, 1.2) calc(140ms + var(--n) * 90ms); }
+.sbx-d, .sbx-spade { transform-box: fill-box; transform-origin: center; transition: transform 700ms cubic-bezier(0.3, 1.5, 0.5, 1); }
+.sbx-spade { transform-origin: 50% 90%; transform: rotate(7deg); }
+.sbx.folded { width: calc(var(--h) * 0.886); transition-delay: 120ms; }
+.sbx.folded .sbx-slide { transform: translateX(-146px); transition-delay: 120ms; }
+.sbx.folded .sbx-l { transform: translateY(118px); transition: transform 220ms ease-in calc((2 - var(--n)) * 50ms); }
+.sbx.folded .sbx-word { opacity: 0; transition-delay: 0ms; }
+.sbx.folded .sbx-d { transform: rotate(180deg); }
+.sbx.folded .sbx-spade { transform: rotate(-6deg); }
+@media (prefers-reduced-motion: reduce) { .sbx, .sbx * { transition: none !important; } }
