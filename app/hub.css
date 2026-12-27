@@ -220,7 +220,8 @@ html:has(.sb-pop[open]) { overflow: hidden; }
   .sb-blank:nth-child(3n + 1) .sb-plan { aspect-ratio: auto; height: 19rem; }
   .sb-blank:nth-child(3n + 1) textarea { font-size: 2.3rem; }
 }
-/* On a phone the photo slides left until the spade and the notice are in view. */
+@media (min-width: 761px) and (max-width: 1100px) { .sb-hero { --x: calc(100vw - var(--p) * 0.94); } }
+/* On a phone the photo slides left until the spade, the cross and the note are in view. */
 @media (max-width: 760px) { .sb-hero { --p: clamp(640px, 205vw, 1000px); --x: calc(100vw - var(--p) * 0.931); padding-bottom: calc(var(--p) * 0.294); } .sb-spade { filter: none; } }
 @media (max-width: 1000px) {
   .sb-hero-grid { grid-template-columns: minmax(0, 1fr); }

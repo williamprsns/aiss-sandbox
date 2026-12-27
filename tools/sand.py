@@ -1,4 +1,4 @@
-"""The photo behind the opening: a sandpit at night, with a notice written by finger and a cat that can't read.
+"""The photo behind the opening: a sandpit at night, with a cross dug by the spade and a note on what is under it.
 
 python3 tools/sand.py sand.png Caveat.ttf public/hero
 
@@ -21,33 +21,34 @@ def soft(mask, r):
 
 
 # How deep the sand is pressed: 1 is the bottom of a finger's groove. Everything is squashed, as the sand lies flat.
-flat = Image.new("L", (2200, 420))
 face = ImageFont.truetype(font, 260)
-pen, at = ImageDraw.Draw(flat), 40
-for letter in "no CATS please":  # a finger leaves more room between letters than a pen
-    pen.text((at, 40), letter, font=face, fill=255, stroke_width=4, stroke_fill=255)
-    at += pen.textlength(letter, font=face) + 14
-flat = flat.crop(flat.getbbox())
-words = flat.resize((640, 124), Image.LANCZOS).rotate(1.5, expand=True, resample=Image.BICUBIC)
 deep = Image.new("L", (W, H))
-deep.paste(words, (1200, 1034))
 
-paws = Image.new("L", (W, H))
-d = ImageDraw.Draw(paws)
-steps = 15
-for i in range(steps):
-    t = i / (steps - 1)
-    x = 520 + 1270 * t
-    y = 1150 - 235 * t + 26 * np.sin(t * 7) + (9 if i % 2 else -9)
-    s = 1.2 - 0.45 * t  # further off, smaller
-    d.ellipse((x - 11 * s, y - 6 * s, x + 11 * s, y + 7 * s), fill=235)
-    for dx, dy in ((10, -11), (17, -4), (17, 5), (10, 12)):  # toes point the way it walked
-        d.ellipse((x + (dx + 3) * s - 4.6 * s, y + dy * s * 0.72 - 3 * s, x + (dx + 3) * s + 4.6 * s, y + dy * s * 0.72 + 3 * s), fill=220)
+
+def write(text, x, y, wide):  # a finger leaves more room between letters than a pen
+    flat = Image.new("L", (2200, 480))
+    pen, at = ImageDraw.Draw(flat), 40
+    for letter in text:
+        pen.text((at, 40), letter, font=face, fill=255, stroke_width=4, stroke_fill=255)
+        at += pen.textlength(letter, font=face) + 14
+    flat = flat.crop(flat.getbbox())
+    tall = round(flat.height * wide / flat.width * 0.86)
+    deep.paste(255, (x, y), flat.resize((wide, tall), Image.LANCZOS).rotate(1.5, expand=True, resample=Image.BICUBIC))
+
+
+write("your admin,", 1205, 912, 480)
+write("buried here", 1230, 1024, 480)
+# The spot itself, dug with two strokes of the spade.
+d = ImageDraw.Draw(deep)
+for a, b in (((1800, 962), (1960, 1066)), ((1950, 955), (1808, 1074))):
+    d.line((a, b), fill=255, width=21)
+    for x, y in (a, b):
+        d.ellipse((x - 10, y - 8, x + 10, y + 8), fill=255)
 
 grain = soft(Image.fromarray((rng.random((H, W)) * 255).astype("uint8")), 1.1)
 grain = (grain - grain.mean()) / grain.std()
-press = np.clip(soft(deep, 1.7) + soft(paws, 1.7) * 0.9, 0, 1)
-bank = np.clip(soft(deep.filter(ImageFilter.MaxFilter(7)), 4) + soft(paws.filter(ImageFilter.MaxFilter(5)), 3) * 0.7, 0, 1) - press
+press = np.clip(soft(deep, 1.7), 0, 1)
+bank = np.clip(soft(deep.filter(ImageFilter.MaxFilter(7)), 4), 0, 1) - press
 height = bank * 0.55 - press + grain * 0.02 * (press + bank)
 # The lamp is off to the right: slopes that face it catch the light.
 slope = -np.gradient(height, axis=1) * 6.5 - np.gradient(height, axis=0) * 2.2
