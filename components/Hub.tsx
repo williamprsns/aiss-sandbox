@@ -50,10 +50,10 @@ export default function Hub() {
           </div>
         </section>
 
-        <section className="sb-sec sb-cream" aria-labelledby="quick-title">
+        <section className="sb-sec sb-launch" aria-labelledby="quick-title">
           <div className="sb-wrap">
             <h2 id="quick-title">Got ten seconds?</h2>
-            <p className="sb-lede">Four small jobs, done while you watch.</p>
+            <p className="sb-lede">Four small jobs, each against the clock.</p>
             <Slips />
           </div>
         </section>

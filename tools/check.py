@@ -40,6 +40,9 @@ with sync_playwright() as p:
             over = page.evaluate("document.documentElement.scrollWidth - innerWidth")
             if over > 0:
                 bad.append(f"{name} {width}: {over}px too wide")
+            main = page.evaluate("document.querySelector('main').getBoundingClientRect().width")
+            if main < width * 0.8:
+                bad.append(f"{name} {width}: the page is only {main:.0f}px wide")
             page.wait_for_timeout(1700 if name == "home" else 100)
             page.evaluate("scrollTo(0,0)")
             page.wait_for_timeout(700)

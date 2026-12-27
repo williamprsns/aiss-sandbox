@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const SEED = [42, 51, 38, 63, 70, 88, 55];
@@ -16,7 +16,7 @@ const FEED = [
 
 type Ev = { id: number; text: string; at: string };
 
-export default function OpsDesk() {
+export default function OpsDesk({ onDone }: { onDone?: () => void } = {}) {
   const [orders, setOrders] = useState(SEED);
   const [revenue, setRevenue] = useState(18240);
   const [feed, setFeed] = useState<Ev[]>([]);
@@ -33,6 +33,16 @@ export default function OpsDesk() {
       setFeed((f) => [{ id: n, text: FEED[n % FEED.length], at }, ...f].slice(0, 6));
     }, 2200);
     return () => window.clearInterval(id);
+  }, []);
+
+  // In a pop-up the job starts itself, and says when it has finished.
+  const told = useRef(false);
+  useEffect(() => {
+    if (!onDone || told.current) return;
+    told.current = true;
+    const t = window.setTimeout(() => window.setTimeout(onDone, 1600), 700);
+    return () => { window.clearTimeout(t); told.current = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const max = Math.max(...orders);

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Inv = { no: string; client: string; amount: number; days: number; status: "open" | "drafted" | "sent" | "paid" };
 
@@ -17,7 +17,7 @@ const START: Inv[] = [
 
 const gbp = (n: number) => "£" + n.toLocaleString("en-GB");
 
-export default function InvoiceChaser() {
+export default function InvoiceChaser({ onDone }: { onDone?: () => void } = {}) {
   const [rows, setRows] = useState(START);
   const [running, setRunning] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
@@ -38,6 +38,16 @@ export default function InvoiceChaser() {
       setRunning(false);
     }, 1600 + targets.length * 450);
   }
+
+  // In a pop-up the job starts itself, and says when it has finished.
+  const told = useRef(false);
+  useEffect(() => {
+    if (!onDone || told.current) return;
+    told.current = true;
+    const t = window.setTimeout(() => { run(); window.setTimeout(onDone, 1600 + overdue.length * 450); }, 700);
+    return () => { window.clearTimeout(t); told.current = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const draft = rows.find((r) => r.no === open);
 

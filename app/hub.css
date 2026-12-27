@@ -129,8 +129,49 @@
 .sb-slip-go { margin-top: 1rem; font-weight: 600; font-size: 0.95rem; color: var(--moss); }
 .sb .sb-slip-go .dia { background: var(--moss); }
 
+/* The launch pad. The box keeps the photo's shape and hangs from the bottom right, so the pencil always sits on its stand. */
+.sb-launch { position: relative; isolation: isolate; overflow: hidden; }
+.sb-pad { position: absolute; z-index: -1; right: 0; bottom: 0; height: max(100%, 56.4vw); aspect-ratio: 2394 / 1350; }
+.sb-pad img, .sb-rocket { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sb-pad .sb-rocket { inset: auto; left: 80.368%; top: 9.63%; width: 4.344%; height: 68.593%; transform-origin: 50% 100%; }
+.sb-pad.lift .sb-rocket { animation: lift 3600ms cubic-bezier(0.7, 0, 0.9, 0.5) 500ms forwards; }
+.sb-rocket i { position: absolute; left: -40%; right: -40%; top: 98%; height: 42%; opacity: 0; transform-origin: 50% 0; border-radius: 40% 40% 50% 50%; background: radial-gradient(50% 60% at 50% 8%, #fffbe8, #ffd98f 30%, rgba(255, 152, 62, 0.7) 55%, transparent 78%); filter: blur(5px); }
+.sb-pad.lift .sb-rocket i { animation: burn 90ms linear infinite alternate, lit 400ms ease 300ms forwards; }
+@keyframes burn { from { transform: scale(0.9, 0.9); } to { transform: scale(1.06, 1.1); } }
+@keyframes lit { to { opacity: 1; } }
+.sb-puff { position: absolute; left: 66%; top: 66%; width: 33%; height: 26%; opacity: 0; background: radial-gradient(closest-side at 30% 70%, rgba(244, 226, 200, 0.75), transparent), radial-gradient(closest-side at 55% 62%, rgba(255, 236, 206, 0.85), transparent), radial-gradient(closest-side at 78% 74%, rgba(226, 206, 180, 0.7), transparent); }
+.sb-pad.lift .sb-puff { animation: puff 6s ease-out 400ms; }
+@keyframes puff { 0% { opacity: 0; transform: scale(0.4); } 25% { opacity: 0.95; } 100% { opacity: 0; transform: scale(1.35) translateY(-6%); } }
+@keyframes lift { 0% { transform: none; } 6% { transform: translate(1px, 0); } 9% { transform: translate(-1px, 0); } 12% { transform: translate(1px, -0.2%); } 15% { transform: translate(-1px, -0.4%); } 100% { transform: translateY(-160%); } }
+.sb-count { margin: 1.75rem 0 0; font: 0.95rem var(--mono); color: var(--leaf); }
+@media (min-width: 1001px) { .sb-launch .sb-slips { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 42rem; } .sb-launch .sb-slips a { min-height: 16.5rem; } }
+@media (max-width: 1000px) { .sb-launch { padding-bottom: 26rem; } .sb-pad { height: 30rem; right: -4rem; } }
+
+/* Pop-ups: they grow out of the slip that was pressed */
+html:has(.sb-pop[open]) { overflow: hidden; }
+.sb-pop { width: min(66rem, calc(100vw - 2rem)); max-width: none; height: fit-content; max-height: calc(100dvh - 2rem); margin: auto; padding: 0; border: 0; border-radius: 16px; background: var(--card); color: var(--cream); overflow: hidden; box-shadow: 0 60px 120px -30px rgba(0, 0, 0, 0.9); }
+.sb-pop[open] { animation: pop 340ms var(--snap); }
+@keyframes pop { from { opacity: 0; transform: scale(0.25) rotate(-3deg); } }
+.sb-pop::backdrop { background: rgba(6, 12, 22, 0.78); }
+.sb-pop-in { display: flex; flex-direction: column; max-height: calc(100dvh - 2rem); }
+.sb-pop header { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 1rem 1.25rem; padding: 1rem 1rem 1rem 1.5rem; }
+.sb-pop header p { margin: 0; }
+.sb-pop-ask { font: 500 1.02rem/1.4 var(--mono); letter-spacing: -0.02em; }
+.sb-pop-said { color: var(--dim); font-size: 0.92rem; margin-top: 0.2rem !important; }
+.sb-clock { font: 500 2.6rem/1 var(--mono); letter-spacing: -0.06em; font-variant-numeric: tabular-nums; color: #ffd98f; }
+.sb-clock.stopped { color: var(--leaf); }
+.sb-pop-x { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 10px; background: rgba(255, 255, 255, 0.06); color: inherit; cursor: pointer; }
+.sb-pop-x svg { width: 18px; }
+.sb-pop-demo { overflow: auto; padding: 1.5rem; min-height: 14rem; overscroll-behavior: contain; }
+.sb-pop-demo.sbx-paper { background: #fff; color: var(--ink); }
+.sb-pop-demo.sbx-mint { color: var(--ink); }
+.sb-pop footer { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; padding: 1rem 1.5rem; }
+.sb-pop footer a:not(.button) { color: var(--dim); padding: 0.6rem 0; }
+@media (max-width: 620px) { .sb-pop header { padding: 0.9rem 0.75rem 0.9rem 1rem; gap: 0.75rem; } .sb-pop-ask { font-size: 0.92rem; } .sb-clock { font-size: 1.8rem; } .sb-pop-demo { padding: 1rem; } }
+@media (prefers-reduced-motion: reduce) { .sb-pop[open], .sb-pad.lift .sb-rocket { animation: none; } .sb-pad.lift .sb-rocket { opacity: 0; } }
+
 /* The workshop: chalk plans, coloured in as far as they are built */
-.sb-shop { background: linear-gradient(rgba(143, 176, 214, 0.07) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, rgba(143, 176, 214, 0.07) 1px, transparent 1px) 0 0 / 28px 28px, #11284a; }
+.sb-shop { background: linear-gradient(rgba(143, 176, 214, 0.07) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, rgba(143, 176, 214, 0.07) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(var(--night), transparent 6rem), url("/hero/paper.webp") 50% 100% / cover #11284a; }
 .sb-shop .sb-lede, .sb-make p { color: #b9c7d9; }
 .sb-bench { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4rem 2.25rem; }
 .sb-make { display: flex; flex-direction: column; align-items: flex-start; }

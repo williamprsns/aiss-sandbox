@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Item = { id: string; name: string; kind: "Login" | "API key"; age: number; people: string[] };
 
@@ -31,7 +31,7 @@ function fakeSecret(seed: string, n: number) {
 
 type Log = { id: number; text: string };
 
-export default function Vault() {
+export default function Vault({ onDone }: { onDone?: () => void } = {}) {
   const [items, setItems] = useState(START);
   const [shown, setShown] = useState<string | null>(null);
   const [gen, setGen] = useState<Record<string, number>>({});
@@ -66,6 +66,16 @@ export default function Vault() {
     });
     add(`${p} left: access removed and ${mine.length} passwords changed.`);
   }
+
+  // In a pop-up the job starts itself, and says when it has finished.
+  const told = useRef(false);
+  useEffect(() => {
+    if (!onDone || told.current) return;
+    told.current = true;
+    const t = window.setTimeout(() => { offboard("Sam"); window.setTimeout(onDone, 250 + items.filter((x) => x.people.includes("Sam")).length * 260); }, 700);
+    return () => { window.clearTimeout(t); told.current = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const due = items.filter((x) => x.age > ROTATE_AFTER).length;
 

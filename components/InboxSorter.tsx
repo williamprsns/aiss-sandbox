@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Mail = { id: number; from: string; subject: string; lane: "reply" | "do" | "file"; action: string };
 
@@ -22,7 +22,7 @@ const LANES = [
   { key: "file", name: "Filed" },
 ] as const;
 
-export default function InboxSorter() {
+export default function InboxSorter({ onDone }: { onDone?: () => void } = {}) {
   const [sorted, setSorted] = useState<number[]>([]);
   const [busy, setBusy] = useState(false);
 
@@ -31,6 +31,16 @@ export default function InboxSorter() {
     MAIL.forEach((m, k) => window.setTimeout(() => setSorted((s) => [...s, m.id]), 300 + k * 260));
     window.setTimeout(() => setBusy(false), 400 + MAIL.length * 260);
   }
+
+  // In a pop-up the job starts itself, and says when it has finished.
+  const told = useRef(false);
+  useEffect(() => {
+    if (!onDone || told.current) return;
+    told.current = true;
+    const t = window.setTimeout(() => { sort(); window.setTimeout(onDone, 400 + MAIL.length * 260); }, 700);
+    return () => { window.clearTimeout(t); told.current = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const inbox = MAIL.filter((m) => !sorted.includes(m.id));
 
