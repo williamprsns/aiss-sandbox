@@ -31,6 +31,10 @@ export function Footer() {
           <a href={letter()}>Contact</a>
           <a href={PRIVACY}>Privacy</a>
         </nav>
+        {/* Keep the same as COMPANY in the aiss-site repo's lib/links.ts. */}
+        <p className="sb-foot-legal">
+          AISS Limited. Registered in England and Wales, number 17659915. Registered office: The Courtyard, Shoreham Road, Upper Beeding, Steyning, West Sussex, BN44 3TN.
+        </p>
       </div>
     </footer>
   );
